@@ -71,7 +71,7 @@ void SystemClock_Config(void);
 static void MPU_Config(void);
 /* USER CODE BEGIN PFP */
 /* 函数声明（原型）：告诉编译器函数名、参数和返回值，定义在下方 USER CODE 4 */
-void blink_led(uint8_t led_num, uint16_t times, uint32_t delay_ms);
+// void my_blink(uint8_t led_num, uint32_t delay_ms);
 void beep(uint32_t beep_ms);
 /* USER CODE END PFP */
 
@@ -128,21 +128,21 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    current_led = 2U; /* 练习点：改成 2U，观察从哪颗 LED 开始 */
+    current_led = 1U; /* 练习点：改成 2U，观察从哪颗 LED 开始 */
 
     /* while 循环：条件成立就反复执行 {} 里的代码 */
     while (current_led <= led_count)
     {
-      blink_led(current_led, blink_times, delay_ms);
+      my_blink(current_led, delay_ms);
       current_led++; /* 等价于 current_led = current_led + 1 */
     }
 
-    //beep(BEEP_MS);
+    beep(BEEP_MS);
 
     /* if / else 判断：让延时每次变快一点，到 100 后重新回到初始值 */
     if (delay_ms > 100U)
     {
-      delay_ms += 20U; /* 练习点：改成 += 20U 看速度变化方向 */
+      delay_ms -= 20U; /* 练习点：改成 += 20U 看速度变化方向 */
     }
     else
     {
@@ -212,26 +212,37 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+// void my_blink(uint8_t led_num,  uint32_t delay_ms)
+// {
+//   if(led_num>LED_COUNT) return;
+//   for(uint16_t i = 0U;i < led_num; i++)
+//   {
+//     led_on(led_num);          /* 点亮指定 LED */
+//     HAL_Delay(delay_ms);      /* 延时一段时间 */
+//     led_off(led_num);         /* 熄灭指定 LED */
+//     HAL_Delay(delay_ms);
+//   }
+// }
 /* 函数定义：这里才是函数的具体实现 */
-void blink_led(uint8_t led_num, uint16_t times, uint32_t delay_ms)
-{
-  uint16_t i = 0U; /* 循环计数变量 */
+// void blink_led(uint8_t led_num, uint16_t times, uint32_t delay_ms)
+// {
+//   uint16_t i = 0U; /* 循环计数变量 */
 
-  /* if 判断：LED 编号只允许 1~4 */
-  if (led_num > LED_COUNT)
-  {
-    return; /* return 直接结束当前函数 */
-  }
+//   /* if 判断：LED 编号只允许 1~4 */
+//   if (led_num > LED_COUNT)
+//   {
+//     return; /* return 直接结束当前函数 */
+//   }
 
-  /* for 循环：初始化; 判断条件; 每次循环后执行 */
-  for (i = 0U; i < times; i++)
-  {
-    led_on(led_num);          /* 点亮指定 LED */
-    HAL_Delay(delay_ms);      /* 延时一段时间 */
-    led_off(led_num);         /* 熄灭指定 LED */
-    HAL_Delay(delay_ms);
-  }
-}
+//   /* for 循环：初始化; 判断条件; 每次循环后执行 */
+//   for (i = 0U; i < times; i++)
+//   {
+//     led_on(led_num);          /* 点亮指定 LED */
+//     HAL_Delay(delay_ms);      /* 延时一段时间 */
+//     led_off(led_num);         /* 熄灭指定 LED */
+//     HAL_Delay(delay_ms);
+//   }
+// }
 
 void beep(uint32_t beep_ms)
 {
