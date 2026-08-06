@@ -37,6 +37,7 @@
 #include "buzzer.h"   /* 蜂鸣器驱动的函数声明 */
 #include "led.h"      /* LED 驱动的函数声明 */
 #include "user_beep.h"
+#include "new_file.h"
 // 在这里替换成#include user_beep.h
 
 /* USER CODE END Includes */
@@ -128,26 +129,32 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    current_led = 1U; /* 练习点：改成 2U，观察从哪颗 LED 开始 */
+    // current_led = 1U; /* 练习点：改成 2U，观察从哪颗 LED 开始 */
 
-    /* while 循环：条件成立就反复执行 {} 里的代码 */
-    while (current_led <= led_count)
-    {
-      my_blink(current_led, delay_ms);
-      current_led++; /* 等价于 current_led = current_led + 1 */
-    }
+    // /* while 循环：条件成立就反复执行 {} 里的代码 */
+    // while (current_led <= led_count)
+    // {
+    //   my_blink(current_led, delay_ms);
+    //   current_led++; /* 等价于 current_led = current_led + 1 */
+    // }
 
-    beep(BEEP_MS);
+    // beep(BEEP_MS);
 
-    /* if / else 判断：让延时每次变快一点，到 100 后重新回到初始值 */
-    if (delay_ms > 100U)
-    {
-      delay_ms -= 20U; /* 练习点：改成 += 20U 看速度变化方向 */
-    }
-    else
-    {
-      delay_ms = DELAY_MS;
-    }
+    // /* if / else 判断：让延时每次变快一点，到 100 后重新回到初始值 */
+    // if (delay_ms > 100U)
+    // {
+    //   delay_ms -= 20U; /* 练习点：改成 += 20U 看速度变化方向 */
+    // }
+    // else
+    // {
+    //   delay_ms = DELAY_MS;
+    // }
+    alarm_sys_func(1);
+    HAL_Delay(1000);
+    alarm_sys_func(2);
+    HAL_Delay(1000);
+    alarm_sys_func(3);
+    HAL_Delay(1000);
   }
   /* USER CODE END 3 */
 }
@@ -244,12 +251,13 @@ void SystemClock_Config(void)
 //   }
 // }
 
-void beep(uint32_t beep_ms)
-{
-  buzzer_on();          /* 打开蜂鸣器 */
-  HAL_Delay(beep_ms);   /* 保持响一段时间 */
-  buzzer_off();         /* 关闭蜂鸣器 */
-}
+// void beep(uint32_t beep_ms)
+// {
+//   buzzer_on();          /* 打开蜂鸣器 */
+//   HAL_Delay(beep_ms);   /* 保持响一段时间 */
+//   buzzer_off();         /* 关闭蜂鸣器 */
+// }
+//这里均移到user文件夹里的new_file.c中实现
 /* USER CODE END 4 */
 
  /* MPU Configuration */
