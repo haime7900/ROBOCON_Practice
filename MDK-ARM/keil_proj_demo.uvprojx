@@ -545,9 +545,9 @@
               <FilePath>..\user\src\user_beep.c</FilePath>
             </File>
             <File>
-              <FileName>new_file.c</FileName>
+              <FileName>alarm.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\user\src\new_file.c</FilePath>
+              <FilePath>..\user\src\alarm.c</FilePath>
             </File>
           </Files>
         </Group>
